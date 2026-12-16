@@ -1,0 +1,5 @@
+:root{--bg:#15161b;--card:#1d1e24;--ink:#e9e8e4;--mute:#8d8f99;--line:#2b2d35;--phone:#f6f6f3}
+body[data-theme=ink]{--m-bg:#0e0f13;--m-fg:#ecebe6;--acc:#4b6a9b}
+body[data-theme=ocean]{--m-bg:#12303f;--m-fg:#e6f2f7;--acc:#1f6f8b}
+body[data-theme=forest]{--m-bg:#16301f;--m-fg:#e8f1ea;--acc:#2f6b43}
+body[data-theme=sand]{--m-bg:#3a2e22;--m-fg:#f3ebdf;--acc:#a8703a}
