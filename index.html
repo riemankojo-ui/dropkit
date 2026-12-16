@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DropKit</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="style.css">
+</head><body data-theme="ink">
+<header class="top">
+  <button id="btnMenu" class="ib" aria-label="Menu">&#9776;</button>
+  <div class="title"><span id="scrName"></span></div>
+  <button id="btnAdd" class="ib" aria-label="Add block">+</button>
+  <button id="btnUndo" class="ib" aria-label="Undo"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"><path d="M10 4L4 10L10 16M4 10H20V20"/></svg></button>
+  <button id="btnRedo" class="ib" aria-label="Redo"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"><path d="M14 4L20 10L14 16M20 10H4V20"/></svg></button>
+  <button id="btnDl" class="sb pri">Get APK</button>
+</header>
+<main class="stage"><div id="phone" class="phone"><div id="canvas" class="canvas"></div></div></main>
+<section id="sheet" class="sheet">
+  <div id="pBlocks" class="pane on"></div>
+  <div id="pStyle" class="pane"></div>
+  <div id="pScreens" class="pane"></div>
+</section>
+<nav class="dock">
+  <button data-t="pBlocks" class="on">Blocks</button>
+  <button data-t="pStyle">Style</button>
+  <button data-t="pScreens">Screens</button>
+  <button id="btnX" aria-label="Close">&#10005;</button>
+</nav>
+<div id="scrim"></div>
+<aside id="drawer"></aside>
+<div id="toast"></div>
+<script src="js/blocks.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/app.js"></script>
+</body></html>
