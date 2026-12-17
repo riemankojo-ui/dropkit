@@ -2,7 +2,7 @@ var $=s=>document.querySelector(s);
 function load(){try{return JSON.parse(localStorage.dk)}catch(e){}}
 let S=load()||{screens:[{name:'Screen 1',blocks:[]}],cur:0,theme:'ink'},sel=null,hist=[];
 function save(){try{localStorage.dk=JSON.stringify(S)}catch(e){}}
-const cur=()=>S.screens[S.cur];
+let cur=()=>S.screens[S.cur];
 let fut=[];
 function snap(){fut=[];hist.push(JSON.stringify(S));if(hist.length>30)hist.shift()}
 function undo(){if(!hist.length)return toast('Nothing to undo');fut.push(JSON.stringify(S));S=JSON.parse(hist.pop());sel=null;draw()}
@@ -120,7 +120,7 @@ function act(a,b){
 function drawScreens(){
  const p=$('#pScreens');p.innerHTML='<div class="scr"></div>';
  S.screens.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.name;if(i===S.cur)b.className='on';b.onclick=()=>{S.cur=i;sel=null;draw()};p.firstChild.appendChild(b)});
- const a=document.createElement('button');a.textContent='+ Screen';a.onclick=()=>{snap();S.screens.push({name:'Screen '+(S.screens.length+1),blocks:[]});S.cur=S.screens.length-1;sel=null;draw()};p.firstChild.appendChild(a);
+ const a=document.createElement('button');a.textContent='+ Screen';a.onclick=()=>{snap();S.screens.push({name:'Screen '+(S.screens.length+1),blocks:[],bg:S.screens[0].bg});S.cur=S.screens.length-1;sel=null;draw()};p.firstChild.appendChild(a);
 }
 $('#canvas').onclick=e=>{const k=e.target.closest('.blk');sel=k?k.dataset.id:null;draw();if(k){tab('pStyle');document.body.classList.add('sh')}else document.body.classList.remove('sh')};
 document.querySelectorAll('.dock button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
