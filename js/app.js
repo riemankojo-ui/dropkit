@@ -8,7 +8,21 @@ function snap(){fut=[];hist.push(JSON.stringify(S));if(hist.length>30)hist.shift
 function undo(){if(!hist.length)return toast('Nothing to undo');fut.push(JSON.stringify(S));S=JSON.parse(hist.pop());sel=null;draw()}
 function redo(){if(!fut.length)return toast('Nothing to redo');hist.push(JSON.stringify(S));S=JSON.parse(fut.pop());sel=null;draw()}
 function tab(id){document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===id));document.querySelectorAll('.dock button').forEach(b=>b.classList.toggle('on',b.dataset.t===id))}
-function applyBg(){$('#phone').style.background=cur().bg||''}
+function applyBg(){
+ const ph=$('#phone');ph.style.background=cur().bg||'';
+ let n=$('#nbar');
+ if(!n){
+  n=document.createElement('div');n.id='nbar';
+  n.style.cssText='flex:0 0 30px;position:relative;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:12px;font-weight:600';
+  n.innerHTML='<span></span><span>&#128276; &#9679;&#9679;&#9679;</span><input type="color" aria-label="Notification bar color" style="position:absolute;inset:0;width:100%;height:100%;opacity:0">';
+  const i=n.querySelector('input');i.onfocus=snap;i.oninput=()=>{S.bar=i.value;applyBg();save()};
+  ph.prepend(n);
+ }
+ const c=S.bar||'#4b6a9b',v=parseInt(c.slice(1),16),light=(v>>16)*.3+(v>>8&255)*.59+(v&255)*.11>150;
+ n.style.background=c;n.style.color=light?'#26272b':'#ffffff';
+ n.querySelector('input').value=c;
+ n.firstChild.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+}
 function draw(){
  const c=$('#canvas');c.innerHTML='';
  if(!cur().blocks.length)c.innerHTML='<div class="empty">Tap or drag a block here</div>';

@@ -1,7 +1,13 @@
 const THEMES={ink:'#17181c',ocean:'#12303f',forest:'#16301f',sand:'#3a2e22'};
 const PHONES={se:{n:'Small phone',w:320,h:568},std:{n:'Standard phone',w:360,h:780},ios:{n:'iPhone size',w:390,h:844},big:{n:'Large phone',w:412,h:915},tab:{n:'Tablet',w:600,h:900}};
 let phoneOpen=false;
-function applyPhone(k){const p=PHONES[k]||PHONES.std,e=document.getElementById('phone');e.style.width='min(92%,'+p.w+'px)';e.style.aspectRatio=p.w+' / '+p.h;e.style.minHeight='0';e.style.display='flex';document.getElementById('canvas').style.flex='1'}
+function applyPhone(k){
+ const p=PHONES[k]||PHONES.std,e=document.getElementById('phone'),c=document.getElementById('canvas'),st=e.parentNode;
+ const z=Math.min(1,st.clientWidth*.92/p.w,(st.clientHeight-2*parseFloat(getComputedStyle(st).paddingTop))/p.h);
+ Object.assign(e.style,{width:p.w*z+'px',height:p.h*z+'px',minHeight:'0',aspectRatio:'auto',display:'flex',flexDirection:'column',overflow:'hidden'});
+ Object.assign(c.style,{flex:'1',minHeight:'0',overflowY:'auto',scrollbarWidth:'none'});
+}
+addEventListener('resize',()=>{if(!/INPUT|TEXTAREA/.test(document.activeElement.tagName))applyPhone(S.phone)});
 function setPhone(k){S.phone=k;phoneOpen=false;applyPhone(k);save();drawMenu();toggleMenu(false)}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)}
 function toggleMenu(o){document.body.classList.toggle('menu',o)}
