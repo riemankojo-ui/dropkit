@@ -29,6 +29,19 @@ body.pv .sel{outline:none}
 body.pv .sheet,body.pv .dock{display:none}
 .sheet{position:fixed;left:0;right:0;bottom:calc(40px + env(safe-area-inset-bottom,0px));height:34%;min-height:190px;overflow:auto;background:var(--card);border-top:1px solid var(--line);padding:10px;transform:translateY(120%);transition:transform .2s;z-index:20}body.sh .sheet{transform:none}body.sh .stage{padding-bottom:45%}
 .pane{display:none}.pane.on{display:block}
+body.full.sh .sheet:has(#pBlocks.on){top:0;height:auto;padding-top:calc(env(safe-area-inset-top,0px) + 10px)}
+.droid{display:flex;flex-direction:column;gap:8px}
+.pl{background:#ffffff0a;border:1px solid var(--line);border-radius:14px;color:#d9d8d4}
+.plr{display:flex;align-items:center}
+.plm,.pls button{display:flex;align-items:center;gap:10px;text-align:left}
+.plm{flex:1;padding:14px 12px;font-weight:600}
+.plt{margin-right:8px;padding:6px 10px;font-size:11px;border:1px solid var(--line);border-radius:8px}
+.pls{display:none;padding:0 12px 8px}
+.pl.open .pls{display:block}
+.pls button{width:100%;padding:9px 0;font-size:13px;border-top:1px solid var(--line)}
+.tick{flex:0 0 18px;height:18px;border:2px solid var(--mute);border-radius:5px;font-style:normal;font-size:12px;line-height:14px;text-align:center}
+.ck>.tick{background:var(--acc);border-color:var(--acc);color:#fff}
+.ck>.tick::after{content:"\2713"}
 .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .chip{padding:10px 4px;border:1px solid var(--line);border-radius:0;font-size:12px;text-align:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .ghost{position:fixed;z-index:30;transform:translate(-50%,-120%);background:var(--acc);color:#fff;padding:6px 12px;border-radius:8px;font-size:12px;pointer-events:none}
@@ -58,3 +71,11 @@ body.menu #drawer{transform:none}body.menu #scrim{opacity:1;pointer-events:auto}
 .sw .on{border-color:var(--m-fg)}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#26272b;color:#fff;padding:8px 14px;border-radius:8px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
 #toast.on{opacity:1}
+.sizebtn{width:100%;padding:10px;margin-bottom:8px;border:1px solid var(--line);border-radius:12px;font-size:13px}
+.szc{display:none;background:#ffffff0a;border:1px solid var(--line);border-radius:14px;padding:4px 12px;margin-bottom:8px;color:#d9d8d4}
+.szc.open{display:block}
+.szr{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.szr:last-child{border:0}
+.szr span{flex:1}
+.szr button{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;font-size:18px}
+.szr input{width:72px;text-align:center;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px}

@@ -21,10 +21,39 @@ function add(type,i){
 }
 let cat='basic';
 function drawBlocks(){
+ drawBaseBlocks();
+ const p=$('#pBlocks'),droid=cat==='android',tabBtn=document.createElement('button');
+ tabBtn.textContent='Android';if(droid)tabBtn.className='on';
+ tabBtn.onclick=()=>{cat='android';drawBlocks()};
+ p.querySelector('.cats').appendChild(tabBtn);
+ document.body.classList.toggle('full',droid);
+ if(droid){p.querySelector('.chips').remove();p.querySelector('.hint').remove();drawAndroid(p)}
+}
+function drawBaseBlocks(){
  const p=$('#pBlocks');p.innerHTML='<div class="cats"><button data-c="basic">Basic</button><button data-c="links">Links</button></div><div class="chips"></div><p class="hint">Tap to add, or hold and drag onto the screen.</p>';p.querySelectorAll('.cats button').forEach(b=>{if(b.dataset.c===cat)b.className='on';b.onclick=()=>{cat=b.dataset.c;drawBlocks()}});const ch=p.querySelector('.chips');
  Object.keys(BLOCKS).filter(k=>(BLOCKS[k].c||'basic')===cat).forEach(k=>{const c=document.createElement('div');c.className='chip';c.textContent=BLOCKS[k].n;c.onpointerdown=e=>{e.preventDefault();dragStart(e,k)};c.oncontextmenu=e=>e.preventDefault();ch.appendChild(c)});
  const bc=document.createElement('div');bc.className='chip';bc.style.position='relative';bc.textContent='Background';
- const bi=document.createElement('input');bi.type='color';bi.style.cssText='position:absolute;inset:0;width:100%;height:100%;opacity:0';bi.onfocus=()=>{snap();bi.value=cur().bg||'#f6f6f3'};bi.oninput=()=>{cur().bg=bi.value;applyBg();save()};bc.appendChild(bi);if(cat==='basic')ch.appendChild(bc);
+ const bi=document.createElement('input');bi.type='color';bi.style.cssText='position:absolute;inset:0;width:100%;height:100%;opacity:0';bi.onfocus=()=>{snap();bi.value=cur().bg||'#f6f6f3'};bi.oninput=()=>{cur().bg=bi.value;applyBg();save()};bc.appendChild(bi);if(cat==='basic'){
+  ch.appendChild(bc);bc.textContent='Background';
+  bc.onclick=()=>{
+   const back=document.createElement('div');back.style.cssText='position:fixed;inset:0;z-index:45;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px';
+   const card=document.createElement('div');card.style.cssText='width:100%;max-width:380px;max-height:85%;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;color:#d9d8d4';
+   card.innerHTML='<div style="display:flex;align-items:center"><b style="flex:1;font-size:15px">App background</b><button style="width:36px;height:36px">&#10005;</button></div>';
+   card.querySelector('button').onclick=()=>back.remove();
+   back.onclick=e=>{if(e.target===back)back.remove()};
+   [['Light',[['White','#ffffff'],['Paper','#f6f6f3'],['Cream','#fbf5e6'],['Sand','#f1e7d3'],['Grey','#e9eaec'],['Butter','#fcf3c7']]],
+    ['Soft colors',[['Blush','#fbeaea'],['Peach','#fdeadd'],['Mint','#e6f4ea'],['Sage','#e4ebdf'],['Sky','#e5f1fb'],['Lavender','#eeeafa']]],
+    ['Black, soft to solid',[['Slate','#4a4c55'],['Smoke','#3a3b42'],['Charcoal','#2b2c31'],['Graphite','#1e1f23'],['Ink','#121316'],['Black','#000000']]]
+   ].forEach(([title,list])=>{
+    const h=document.createElement('div');h.textContent=title;h.style.cssText='margin:14px 0 8px;font-size:12px;color:var(--mute)';
+    const g=document.createElement('div');g.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);gap:8px';
+    list.forEach(([n,v])=>{
+     const b=document.createElement('button');b.textContent=n;
+     b.style.cssText='height:64px;border-radius:14px;border:1px solid #ffffff33;font-size:12px;background:'+v+';color:'+(title[0]==='B'?'#e9e8e4':'#26272b');
+     b.onclick=()=>{snap();cur().bg=v;applyBg();save();back.remove()};g.appendChild(b)});
+    card.append(h,g)});
+   back.appendChild(card);document.body.appendChild(back)};
+ }
 }
 const inPhone=e=>{const r=$('#phone').getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom};
 function indexAt(y){const k=[...$('#canvas').querySelectorAll('.blk')];for(let i=0;i<k.length;i++){const r=k[i].getBoundingClientRect();if(y<r.top+r.height/2)return i}return k.length}
@@ -43,9 +72,24 @@ function drawStyle(){
  if(!b){p.innerHTML='<p class="hint">Tap a block on the screen to edit it.</p>';return}
  p.innerHTML='<label>Text<textarea id="fT"></textarea></label>'+(b.p.url!==undefined?'<label>Link, number or email<input type="text" id="fU"></label>':'')+
  '<div class="row"><label>Text color<input type="color" id="fC"></label><label>Background<input type="color" id="fB"></label></div>'+
- '<div class="row"><label>Size<input type="range" id="fS" min="10" max="40"></label><label>Round<input type="range" id="fR" min="0" max="30"></label></div>'+
+ '<button class="sizebtn">&#9998; Size &amp; shape</button><div class="szc"></div>'+
  '<div class="row acts"><button data-a="up">Up</button><button data-a="dn">Down</button><button data-a="dup">Copy</button><button data-a="del">Delete</button></div>';
- const m={fT:'text',fC:'color',fB:'bg',fS:'size',fR:'radius'};if(b.p.url!==undefined)m.fU='url';
+ const m={fT:'text',fC:'color',fB:'bg'};if(b.p.url!==undefined)m.fU='url';
+ const card=p.querySelector('.szc');card.classList.toggle('open',!!window.szOpen);
+ p.querySelector('.sizebtn').onclick=()=>{window.szOpen=card.classList.toggle('open')};
+ const el=()=>$('#canvas [data-id="'+b.id+'"]');
+ const redo1=()=>{const n=renderBlock(b);n.classList.add('sel');el().replaceWith(n);save()};
+ [['w','Width',0],['h','Height',0],['size','Text size',1],['radius','Round',0]].forEach(([k,name,min])=>{
+  const r=document.createElement('div');r.className='szr';
+  r.innerHTML='<span>'+name+'</span><button>&minus;</button><input type="number" inputmode="numeric" placeholder="auto"><button>+</button>px';
+  const f=r.querySelector('input'),[less,more]=r.querySelectorAll('button');
+  f.value=b.p[k]===undefined?'':b.p[k];
+  const now=()=>b.p[k]!==undefined?b.p[k]:el()?(k==='w'?el().offsetWidth:el().offsetHeight):0;
+  const step=d=>{const v=Math.max(min,now()+d);snap();b.p[k]=v;f.value=v;redo1()};
+  less.onclick=()=>step(-1);more.onclick=()=>step(1);
+  f.onfocus=snap;
+  f.oninput=()=>{if(f.value===''){if(k==='w'||k==='h')delete b.p[k]}else b.p[k]=Math.max(min,+f.value);redo1()};
+  card.appendChild(r)});
  Object.keys(m).forEach(id=>{const f=$('#'+id),k=m[id];f.value=(k==='bg'&&b.p.bg==='transparent')?'#ffffff':b.p[k];
   f.oninput=()=>{b.p[k]=(k==='size'||k==='radius')?+f.value:f.value;const o=$('#canvas [data-id="'+b.id+'"]'),n=renderBlock(b);n.classList.add('sel');o.replaceWith(n);save()};
   f.onfocus=snap});
